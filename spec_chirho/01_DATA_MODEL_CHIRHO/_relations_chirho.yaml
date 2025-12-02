@@ -1,0 +1,10 @@
+# For God so loved the world that He gave His only begotten Son...
+# Cross-table Relationships
+
+relations:
+  # Example relation - replace with actual relations
+  # - name: user_organization_chirho
+  #   from: users_chirho.organization_id_chirho
+  #   to: organizations_chirho.organization_id_chirho
+  #   type: many-to-one
+  #   description: Each user belongs to one organization

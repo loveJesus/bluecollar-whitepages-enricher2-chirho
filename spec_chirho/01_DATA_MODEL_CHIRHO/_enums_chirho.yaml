@@ -1,0 +1,12 @@
+# For God so loved the world that He gave His only begotten Son...
+# Shared Enumerations
+
+enums:
+  # Example enum - replace with actual enums
+  # status_chirho:
+  #   description: Generic status values
+  #   values:
+  #     - name: active
+  #       description: Active/enabled
+  #     - name: inactive
+  #       description: Inactive/disabled
