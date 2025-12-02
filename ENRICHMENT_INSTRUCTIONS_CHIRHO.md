@@ -28,23 +28,24 @@ sheetql-chirho --query-chirho "SELECT id_chirho, \"First Name\", \"Last Name\", 
 
 Look for rows where Title contains: Owner, CEO, President, Founder, Partner
 
-### Step 2: Visit Company Website & Identify Decision-Makers
-**IMPORTANT**: Before searching Whitepages, visit the company website to:
+### Step 2: Get Company Location (Domain Info Tool First)
+**Try the domain-info MCP tool first** to get company location:
+- If successful, use the city/state returned for Whitepages search
+- If **domain-info returns blank/error**, then manually visit the company website
+
+### Step 2b: If Needed - Visit Company Website for Location
+Only if domain-info fails, visit the company website to:
 - **Locate company headquarters address** (city, state) — essential for Whitepages search
-- **Read "About Us" / "Leadership" / "Team" sections** — understand the organizational structure
-- **Identify decision-makers vs. support staff**:
-  - ✅ **Target**: CEO, Owner, President, Founder, Partners (people who can make selling decisions)
-  - ✅ **Secondary**: VP, General Manager, Operations Manager (significant authority)
-  - ❌ **Avoid**: Administrative staff, Receptionists, Customer Service, Marketing Coordinators, Office Managers
-  - ❌ **Skip**: Directors of Communications/HR/Finance/Marketing unless they have ownership stake
+- **Check "About Us" / "Contact" sections** for location information
+- **Identify the contact role** — confirm they are a decision-maker (CEO, Owner, President, Founder, Partner)
 
-**Why this matters**: Contacting a secretary or office manager wastes outreach effort. Their job is to screen calls and they cannot authorize a sale. Focus on people with actual decision-making authority.
+**Decision-maker vs. support staff**:
+- ✅ **Target**: CEO, Owner, President, Founder, Partners (people who can make selling decisions)
+- ✅ **Secondary**: VP, General Manager, Operations Manager (significant authority)
+- ❌ **Avoid**: Administrative staff, Receptionists, Customer Service, Marketing Coordinators, Office Managers
+- ❌ **Skip**: Directors of Communications/HR/Finance/Marketing unless they have ownership stake
 
-### Step 2b: Use Domain Info or Manual Browse
-Use the domain info MCP tool or browse the company website to find:
-- Company address (city, state) for Whitepages search filtering
-- Executive/leadership information to confirm contact role
-- Any visible email addresses (useful for verification)
+**Important**: Only proceed with enrichment if you have sufficient location information. Skip contacts where company location cannot be determined.
 
 ### Step 3: Search Whitepages
 Navigate to: `https://www.whitepages.com/name/{First}-{Last}/{State}`
@@ -155,8 +156,9 @@ Profile visits completed to capture unmasked phone/email data:
 9. **Documentation**: Note enrichment date and reason for confidence level in WP Notes field
 
 ### Key Findings & Best Practices
-- **Website Visit First**: Always visit the company website to understand leadership structure and locate decision-makers BEFORE searching Whitepages. This prevents wasting effort on non-decision-makers.
-- **Decision-Maker Selection**: Focus outreach on CEO/Owner/President/Founder/Partner level. Skip administrative staff, secretaries, and support personnel — they cannot authorize sales.
+- **Domain-Info Tool First**: Always try the domain-info MCP tool first to get company location. Only visit website manually if domain-info fails.
+- **Location Required**: Only enrich contacts where company location (city, state) can be determined. Skip if location cannot be found.
+- **Decision-Maker Selection**: Focus on CEO/Owner/President/Founder/Partner level. Skip administrative staff, secretaries, and support personnel — they cannot authorize sales.
 - **Full Profiles Essential**: Search results mask phone/email with asterisks (e.g., "ar****@ameritech.net"). Full profiles show complete unmask data
 - **Company Email Verification**: When contact has company email address (e.g., jwood@bosonstandardplumbing.com), this is HIGH confidence confirmation
 - **Business Owner Indicators**: Long residence (39+ years), age 65-75+, and location stability suggest business ownership
@@ -201,15 +203,16 @@ sheetql-chirho --query-chirho "UPDATE \"LJ 1 Chirho\" SET \"WP Full Name\" = 'Jo
 ```
 
 ## Tips
-1. **Always visit the company website first** — this is critical to understand the company structure and locate decision-makers
-2. Filter out non-decision-makers (secretaries, admin staff, customer service) — they cannot authorize sales
-3. Always check for filters on the Google Sheet before querying
-4. The Rust backend now auto-clears filters before SELECT/UPDATE/DELETE
-5. Use company website to determine headquarters location (city, state) for Whitepages search
-6. If no exact match, note this with LOW confidence rather than skipping
-7. Document your reasoning in WP Notes for future reference
-8. When updating the sheet, use single-line UPDATE commands to avoid syntax errors
-9. Use BrowserMCP tools instead of screenshot tools to avoid CAPTCHA blocks
+1. **Try domain-info tool first** — efficient way to get company location without manual browsing
+2. **Only visit website if domain-info fails** — don't waste time on manual lookups if the tool works
+3. **Only enrich if you have location** — skip contacts where company location cannot be determined
+4. Filter out non-decision-makers (secretaries, admin staff, customer service) — they cannot authorize sales
+5. Always check for filters on the Google Sheet before querying
+6. The Rust backend now auto-clears filters before SELECT/UPDATE/DELETE
+7. If no exact match on Whitepages, note this with LOW confidence rather than skipping
+8. Document your reasoning in WP Notes for future reference
+9. When updating the sheet, use single-line UPDATE commands to avoid syntax errors
+10. Use BrowserMCP tools instead of screenshot tools to avoid CAPTCHA blocks
 
 ## Browser Navigation with BrowserMCP
 
